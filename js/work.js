@@ -10,7 +10,7 @@ function makeElement(tag, className, text = "") {
   return element;
 }
 
-// Left side of the card: screenshots, or a cube with the first letter.
+// Left side of the card: screenshots, or the first letter of the app.
 function makePicture(app) {
   const picture = makeElement("div", "app-picture");
 
@@ -23,14 +23,9 @@ function makePicture(app) {
   });
 
   if (app.images.length === 0) {
-    const cube = makeElement("div", "cube");
-    cube.setAttribute("aria-hidden", "true");
-    cube.append(
-      makeElement("span", "front", app.name[0]),
-      makeElement("span", "side"),
-      makeElement("span", "top")
-    );
-    picture.append(cube);
+    const letter = makeElement("span", "app-letter", app.name[0]);
+    letter.setAttribute("aria-hidden", "true");
+    picture.append(letter);
   }
 
   return picture;

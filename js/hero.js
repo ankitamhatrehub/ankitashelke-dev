@@ -1,6 +1,6 @@
 // Fills the menu and the hero with the text from data.js.
+// The big name is made in js/name.js.
 
-document.getElementById("hero-name").textContent = site.name;
 document.getElementById("hero-line").textContent = site.line;
 
 // Menu: one numbered link for each section.

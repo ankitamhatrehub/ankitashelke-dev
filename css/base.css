@@ -5,8 +5,8 @@
   --panel: #251530;
   --text: #fff6e6;
   --muted: #c3b2cb;
-  --accent: #ffb81c;
-  --line: #45304f;
+  --accent: #e2b56a;
+  --line: #6a5075;
   color-scheme: dark;
 }
 
@@ -52,15 +52,15 @@ h2 {
 .button {
   display: inline-block;
   padding: 0.8rem 1.5rem 0.7rem;
-  border: 2px solid var(--accent);
+  border: 1px solid var(--line);
   border-radius: 12px;
-  color: var(--accent);
   font-weight: 600;
   text-decoration: none;
+  transition: background 0.25s, border-color 0.25s;
 }
-.button:hover { background: #ffb81c26; }
-.button-main { background: var(--accent); color: var(--background); }
-.button-main:hover { background: #ffcb57; }
+.button:hover { border-color: var(--accent); background: #e2b56a1a; }
+.button-main { border-color: var(--accent); background: var(--accent); color: var(--background); }
+.button-main:hover { background: #eec684; }
 
 /* Skip link: shows only when a keyboard user presses Tab. */
 .skip { position: absolute; left: 1rem; top: -5rem; z-index: 2; padding: 0.6rem 1rem; background: var(--accent); color: var(--background); }

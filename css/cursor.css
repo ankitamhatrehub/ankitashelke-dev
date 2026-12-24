@@ -1,0 +1,51 @@
+/* The mouse pointer (js/cursor.js) and the soft light inside cards. */
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  border-radius: 50%;
+  pointer-events: none; /* clicks go through to the page */
+  opacity: 0;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--accent);
+  transition: scale 0.2s ease-out, opacity 0.2s;
+}
+
+.cursor-ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1px solid var(--accent);
+  transition: translate 0.09s ease-out, scale 0.2s ease-out, opacity 0.2s; /* the ring comes a little late */
+}
+
+.cursor-on .cursor-dot { opacity: 1; }
+.cursor-on .cursor-ring { opacity: 0.5; }
+
+/* On a link: the dot fills the ring. */
+.cursor-on.cursor-on-link .cursor-dot { scale: 3.7; opacity: 0.45; }
+.cursor-on.cursor-on-link .cursor-ring { scale: 1.15; }
+
+/* Soft light that follows the mouse inside a card. */
+@media (hover: hover) and (pointer: fine) {
+  .app-card, .job-card { position: relative; }
+  .app-card::after, .job-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(22rem circle at var(--light-x, 50%) var(--light-y, 50%), #d9b8f01f, transparent);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .app-card:hover::after, .job-card:hover::after { opacity: 1; }
+}

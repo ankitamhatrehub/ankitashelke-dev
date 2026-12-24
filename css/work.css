@@ -10,7 +10,7 @@
   background: var(--panel);
 }
 
-/* Left side: screenshots, or a cube with the first letter of the app. */
+/* Left side: screenshots, or the first letter of the app. */
 .app-picture {
   display: flex;
   align-items: center;
@@ -22,16 +22,15 @@
 }
 .app-picture img { min-width: 0; height: min(21.5rem, 26vw); object-fit: cover; border-radius: 14px; }
 
-.app-picture .cube { --size: 7.5rem; position: relative; animation: none; }
-.app-picture .front { display: grid; place-items: center; color: var(--accent); font-size: 4.5rem; font-weight: 800; line-height: 1; padding-top: 0.6rem; }
+.app-letter { color: var(--accent); font-size: 7rem; font-weight: 800; line-height: 1; }
 
 /* Right side: text, tags and buttons. */
 .app-text { align-self: center; padding: clamp(1.5rem, 4vw, 3rem); }
 .app-text h3 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); font-weight: 750; font-stretch: 112%; letter-spacing: -0.02em; }
-.app-line { margin-top: 0.4rem; color: var(--accent); font-size: 1.25rem; line-height: 1.35; }
+.app-line { margin-top: 0.4rem; color: var(--muted); font-size: 1.25rem; line-height: 1.35; }
 .app-built { max-width: 34em; margin-top: 1rem; }
 .app-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
-.app-tags li { padding: 0.25rem 0.7rem 0.15rem; border: 1px solid #6a5075; border-radius: 8px; color: var(--muted); font-size: 1rem; line-height: 1.4; }
+.app-tags li { padding: 0.25rem 0.7rem 0.15rem; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); font-size: 1rem; line-height: 1.4; }
 .app-status { margin-top: 1.4rem; color: var(--accent); font-weight: 600; }
 .app-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
 .app-links .button { padding: 0.6rem 1.1rem 0.5rem; }
@@ -41,15 +40,24 @@
 #upcoming h3 { font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 750; font-stretch: 112%; letter-spacing: -0.02em; }
 #upcoming-note { margin-top: 0.4rem; color: var(--muted); }
 #upcoming-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; margin-top: 2rem; }
-#upcoming-list li { padding-top: 1.1rem; border-top: 1px solid #6a5075; }
-#upcoming-list strong { display: block; color: var(--accent); font-size: 1.4rem; font-weight: 700; }
+#upcoming-list li { padding-top: 1.1rem; border-top: 1px solid var(--line); }
+#upcoming-list strong { display: block; font-size: 1.4rem; font-weight: 700; }
 
 /* Phones: picture on top, text below. */
 @media (max-width: 52rem) {
   .app-card { grid-template-columns: minmax(0, 1fr); }
   .app-picture { min-height: 15rem; gap: 0.75rem; }
   .app-picture img { height: 14.5rem; }
-  .app-picture .cube { --size: 6rem; }
-  .app-picture .front { font-size: 3.6rem; }
   #upcoming-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The two phones slide in opposite directions while you scroll.
+   Browsers that do not know this just show them still. */
+@supports (animation-timeline: view()) {
+  .app-picture img { animation: slide linear both; animation-timeline: view(); --slide: 26px; }
+  .app-picture img:nth-child(2) { --slide: -26px; }
+}
+@keyframes slide {
+  from { translate: 0 var(--slide); }
+  to { translate: 0 calc(var(--slide) * -1); }
 }

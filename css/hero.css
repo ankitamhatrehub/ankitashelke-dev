@@ -1,4 +1,4 @@
-/* The first screen: menu, name, buttons, floating dots and cubes. */
+/* The first screen: menu, name, buttons, flowing lines and the scroll-down button. */
 
 .hero {
   position: relative;
@@ -7,7 +7,7 @@
   min-height: 100vh;
   min-height: 100svh;
   overflow: hidden;
-  overflow: clip; /* cuts the cubes at the edge, and never lets the hero slide sideways */
+  overflow: clip; /* never lets the hero slide sideways */
 }
 
 /* Menu */
@@ -20,59 +20,54 @@
   padding-block: 1.25rem;
 }
 .menu a { display: inline-block; padding-block: 0.5rem; text-decoration: none; }
-.menu a:hover { color: var(--accent); }
+/* The other links go dim when the mouse is on one. */
+#menu-list a { transition: opacity 0.25s; }
+#menu-list:hover a:not(:hover) { opacity: 0.5; }
 .menu-home { font-weight: 750; }
 #menu-list { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
-.menu-number { margin-right: 0.4rem; color: var(--accent); font-weight: 600; }
+.menu-number { margin-right: 0.4rem; color: var(--muted); font-weight: 500; }
 
 /* Name, line and buttons */
-.hero-text { position: relative; margin-block: auto; padding-block: 3rem 5rem; }
+.hero-text { position: relative; margin-block: auto; padding-block: 3rem 8rem; }
 #hero-name {
   font-size: clamp(4rem, 13vw, 10.5rem);
-  font-weight: 800;
-  font-stretch: 112%;
+  font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 0.88;
 }
 #hero-line { max-width: 25em; margin-top: 2rem; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.4; }
 .hero-buttons { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.25rem; }
 
-/* Floating dots, made by js/particles.js */
-#particles { position: absolute; inset: 0; }
-#particles span { position: absolute; border-radius: 50%; background: var(--accent); animation: drift 20s ease-in-out infinite alternate; }
-@keyframes drift {
-  from { transform: translate(-20px, 40px); }
-  to { transform: translate(30px, -60px); }
-}
+/* Each letter of the name rises in, then js/name.js makes it move. */
+.name-word { display: inline-block; white-space: nowrap; }
+.name-word + .name-word { margin-left: 0.22em; }
+.name-letter { display: inline-block; animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(0.45em); } }
 
-/* Cubes. Each one is three flat squares: front, side and top.
-   --size sets how big the cube is. */
-.cube {
-  position: absolute;
-  width: var(--size);
-  height: var(--size);
-  transform-style: preserve-3d;
-  animation: sway 16s ease-in-out infinite alternate;
-}
-.cube span { position: absolute; inset: 0; border-radius: 3%; }
-.cube .front { background: linear-gradient(160deg, #573169, #2e193a); transform: translateZ(calc(var(--size) / 2)); }
-.cube .side { background: linear-gradient(200deg, #3b2148, #1f1128); transform: rotateY(90deg) translateZ(calc(var(--size) / 2)); }
-.cube .top { background: linear-gradient(20deg, #7d4a78, #d08a4a); transform: rotateX(90deg) translateZ(calc(var(--size) / 2)); }
+/* Flowing lines, drawn by js/waves.js */
+#waves { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-.cube-big { --size: clamp(9rem, 23vw, 19rem); right: 9%; top: 24%; }
-.cube-medium { --size: clamp(4.5rem, 10vw, 8rem); right: 42%; top: 13%; animation-duration: 20s; animation-delay: -8s; }
-.cube-small { --size: clamp(3.5rem, 7vw, 6rem); right: 5%; bottom: 7%; animation-duration: 13s; animation-delay: -4s; }
-
-@keyframes sway {
-  from { transform: translateY(12px) rotateX(-24deg) rotateY(-48deg); }
-  to { transform: translateY(-16px) rotateX(-32deg) rotateY(-28deg); }
+/* Scroll-down button: the outline draws itself and the arrow falls. */
+.scroll-down { position: absolute; left: 50%; bottom: 1.75rem; width: 34px; height: 58px; margin-left: -17px; border-radius: 17px; }
+.scroll-down svg { display: block; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.scroll-shape { stroke: var(--line); }
+.scroll-outline { stroke: var(--text); stroke-dasharray: 100; animation: draw-outline 4s ease-in-out infinite; }
+.scroll-arrow { stroke: var(--accent); animation: fall 2s ease-in-out infinite; }
+.scroll-down:hover .scroll-outline { stroke: var(--accent); }
+@keyframes draw-outline {
+  0% { stroke-dashoffset: 100; }
+  40%, 75% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -100; }
 }
-/* Still position when animations are off. */
-.cube { transform: rotateX(-28deg) rotateY(-38deg); }
+@keyframes fall {
+  0% { opacity: 0; transform: translateY(-14px); }
+  40%, 60% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(14px); }
+}
 
 /* Phones */
 @media (max-width: 40rem) {
   #menu-list { gap: 0 1.1rem; }
-  .cube-big { right: -8%; top: 20%; }
-  .cube-medium { right: 58%; top: 19%; }
+  .name-word { display: block; }
+  .name-word + .name-word { margin-left: 0; }
 }
