@@ -171,6 +171,9 @@ const site = {
     // FormSubmit sends the form messages to the email in this address.
     // Make it empty, like "", and the form opens the visitor's own email app instead.
     formUrl: "https://formsubmit.co/ajax/ankitashelke.9494@gmail.com",
+    // The address of this website. FormSubmit uses it to know which form it is.
+    // If the website moves to a new address, change it here and activate the form again.
+    formPage: "https://ankitamhatrehub.github.io/ankitashelke-dev/",
     links: [
       { label: "LinkedIn", url: "https://linkedin.com/in/ankita-mhatre-256780203" },
       { label: "GitHub", url: "https://github.com/ankitamhatrehub" },
