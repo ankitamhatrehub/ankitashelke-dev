@@ -1,6 +1,6 @@
 /* The Services section: one wide row for each service. */
 
-#services { padding-top: 0; scroll-margin-top: 4rem; }
+#services { padding-bottom: 0; }
 #services h2 { margin-bottom: 0.75rem; }
 #services-note { max-width: 34em; margin-bottom: clamp(1.75rem, 4vw, 3rem); color: var(--muted); }
 

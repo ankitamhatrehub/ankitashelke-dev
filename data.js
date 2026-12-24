@@ -11,10 +11,10 @@ const site = {
 
   // The menu. "id" must match the id of a section in index.html.
   menu: [
+    { id: "services", label: "Services" },
     { id: "work", label: "Work" },
     { id: "experience", label: "Experience" },
     { id: "skills", label: "Skills" },
-    { id: "services", label: "Services" },
     { id: "contact", label: "Contact" },
   ],
 
