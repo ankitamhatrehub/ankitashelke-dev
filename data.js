@@ -22,13 +22,14 @@ const site = {
   //         like ["images/qurkle-1.png", "images/qurkle-2.png"].
   //         While it is empty, the card shows the first letter of the app.
   // links:  one button for each link. Leave it empty for no buttons.
+  // status: optional, a short note like "Coming soon on Google Play".
   apps: [
     {
       name: "Qurkle",
       line: "AI-powered dating platform",
       built: "I led the Flutter app: onboarding, matching, chat, events, the Mira AI chatbot and Razorpay subscriptions.",
       tags: ["Flutter", "Dart", "BLoC", "OpenAI API", "Gemini API", "Firebase", "Razorpay"],
-      images: [],
+      images: ["images/qurkle-1.webp", "images/qurkle-2.webp"],
       links: [
         { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.app.qurkle" },
       ],
@@ -38,7 +39,7 @@ const site = {
       line: "Ride-hailing platform",
       built: "I built both the rider and driver apps: live GPS tracking, a driver wallet with Razorpay, in-app calling and SOS.",
       tags: ["Flutter", "Dart", "Google Maps", "REST APIs", "Razorpay"],
-      images: [],
+      images: ["images/torkk-rider.webp", "images/torkk-driver.webp"],
       links: [
         { label: "Rider app on Google Play", url: "https://play.google.com/store/apps/details?id=com.torkk_cust.app" },
         { label: "Driver app on Google Play", url: "https://play.google.com/store/apps/details?id=com.blackoriginx.torkkdriver" },
@@ -49,11 +50,20 @@ const site = {
       line: "Business suite for Tally users",
       built: "I built Flutter features and reusable widgets, and supported releases.",
       tags: ["Flutter", "Dart", "REST APIs"],
-      images: [],
+      images: ["images/max-1.webp", "images/max-2.webp"],
       links: [
         { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.apex.apex" },
         { label: "App Store", url: "https://apps.apple.com/in/app/max-mobile-se-mis-tak/id1584102421" },
       ],
+    },
+    {
+      name: "DateCrush",
+      line: "Dating app with its own backend and admin panel",
+      built: "I built everything: the Flutter app with swipe, matches and real-time chat, the Node.js backend, and the web admin panel.",
+      tags: ["Flutter", "Dart", "Node.js", "Express", "MongoDB", "Firebase"],
+      images: ["images/datecrush-1.webp", "images/datecrush-2.webp"],
+      links: [],
+      status: "Coming soon on Google Play",
     },
     {
       name: "DevVault",
@@ -71,6 +81,17 @@ const site = {
       images: [],
       links: [],
     },
+  ],
+
+  // Apps I am still building. Text only, so no design is shown early.
+  // When an app is live, delete it here and add it to "apps" above.
+  // Make the list empty, like [], to hide this part.
+  upcomingNote: "Planned for January 2027",
+  upcoming: [
+    { name: "SayWell", line: "English speaking practice: talk to a real person on an audio call, chat with an AI, or practise offline with sentences, conversations and podcast-style listening." },
+    { name: "Introspeak", line: "A place to share your feelings, one-on-one with someone you don't know, or with an AI." },
+    { name: "Gappoo", line: "A learning app for small children. Completely free, with no ads." },
+    { name: "Rankbaaz", line: "Exam preparation for Class 10 students." },
   ],
 
   // The experience cards, newest job first.

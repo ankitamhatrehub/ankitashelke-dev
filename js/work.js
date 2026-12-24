@@ -49,6 +49,8 @@ function makeText(app) {
   app.tags.forEach((tag) => tags.append(makeElement("li", "", tag)));
   text.append(tags);
 
+  if (app.status) text.append(makeElement("p", "app-status", app.status));
+
   // No links means no buttons.
   if (app.links.length > 0) {
     const links = makeElement("div", "app-links");
