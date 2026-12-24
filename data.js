@@ -70,7 +70,7 @@ const site = {
       line: "AI-powered workspace for developers",
       built: "I built the app and its backend: secure sign-in, and notes, tasks, projects and resumes in one place.",
       tags: ["Flutter", "Node.js", "MongoDB", "Gemini API"],
-      images: [],
+      images: ["images/devvault-1.webp", "images/devvault-2.webp"],
       links: [],
     },
     {
@@ -78,7 +78,7 @@ const site = {
       line: "Loan against securities app",
       built: "I built secure sign-in, the loan application steps, and the loan and account status screens.",
       tags: ["Flutter", "BLoC", "OAuth/JWT"],
-      images: [],
+      images: ["images/lendora-1.webp", "images/lendora-2.webp"],
       links: [],
     },
   ],
@@ -100,7 +100,7 @@ const site = {
   jobs: [
     {
       company: "Qurkle Pvt. Ltd.",
-      website: "",
+      website: "https://www.qurkle.com/",
       role: "Senior Software Engineer (Flutter)",
       dates: "Feb 2024 – Oct 2026",
       points: [
@@ -122,7 +122,7 @@ const site = {
     },
     {
       company: "Apex Actsoft Pvt. Ltd.",
-      website: "",
+      website: "https://apexactsoft.com/",
       role: "Software Developer (Flutter)",
       dates: "Sep 2021 – Jun 2022",
       points: [
