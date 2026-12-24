@@ -48,12 +48,8 @@ async function sendToService(answers) {
   const response = await fetch(site.contact.formUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
-    // _subject is the title of the email that I get. _url tells FormSubmit which form this is.
-    body: JSON.stringify({
-      ...answers,
-      _subject: "Project enquiry from " + answers.name,
-      _url: site.contact.formPage,
-    }),
+    // subject is the title of the email that I get.
+    body: JSON.stringify({ ...answers, subject: "Project enquiry from " + answers.name }),
   });
   const result = await response.json();
   if (!response.ok || String(result.success) === "false") throw new Error("The form was not sent");
