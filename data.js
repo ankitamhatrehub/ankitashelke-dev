@@ -147,15 +147,16 @@ const site = {
     { group: "Release", icon: "rocket", items: ["Play Console", "App Store Connect", "CI/CD"] },
   ],
 
-  // What I offer. Each one is a row in Services, and a choice in the contact form.
+  // What I offer. Each one is a card in Services, and a choice in the contact form.
+  // video: a short film without sound. image: its first picture, for people who do not want movement.
   servicesNote: "Pick what you need and tell me about it in the form.",
   services: [
-    { name: "Figma to code", line: "Give me your Figma design and I turn it into a working app or website." },
-    { name: "Android app", line: "A complete Android app, from the first screen to Google Play." },
-    { name: "Android and iOS app", line: "One app for both phones, released on Google Play and the App Store." },
-    { name: "Website", line: "A website for you or your business that works well on phones and laptops." },
-    { name: "Store release", line: "Your app is ready but not live? I handle signing, the store listing and the review." },
-    { name: "Fix my app", line: "Crashes, bugs, slow screens or a rejected update in an app you already have." },
+    { name: "Figma to code", video: "videos/figma.mp4", image: "videos/figma.webp", line: "Give me your Figma design and I turn it into a working app or website." },
+    { name: "Android app", video: "videos/android.mp4", image: "videos/android.webp", line: "A complete Android app, from the first screen to Google Play." },
+    { name: "Android and iOS app", video: "videos/android-ios.mp4", image: "videos/android-ios.webp", line: "One app for both phones, released on Google Play and the App Store." },
+    { name: "Website", video: "videos/website.mp4", image: "videos/website.webp", line: "A website for you or your business that works well on phones and laptops." },
+    { name: "Store release", video: "videos/release.mp4", image: "videos/release.webp", line: "Your app is ready but not live? I handle signing, the store listing and the review." },
+    { name: "Fix my app", video: "videos/fix.mp4", image: "videos/fix.webp", line: "Crashes, bugs, slow screens or a rejected update in an app you already have." },
   ],
 
   // Client reviews. Add only real reviews, with the client's permission.

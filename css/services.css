@@ -1,46 +1,39 @@
-/* The Services section: one wide row for each service. */
+/* The Services section: one card for each service, with a short video on top. The videos are in the "videos" folder. */
 
 #services { padding-bottom: 0; }
 #services h2 { margin-bottom: 0.75rem; }
 #services-note { max-width: 34em; margin-bottom: clamp(1.75rem, 4vw, 3rem); color: var(--muted); }
 
-.service {
-  position: relative;
-  display: grid;
-  grid-template-columns: 5fr 6fr auto;
-  align-items: baseline;
-  gap: 0.5rem 2rem;
-  padding: 1.6rem 0 1.5rem;
-  border-top: 1px solid #3d2a48;
-  text-decoration: none;
-  transition: padding 0.35s ease-out;
-}
-#service-list li:last-child .service { border-bottom: 1px solid #3d2a48; }
+#service-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 1.75rem; }
 
-/* A bright line that runs across the row when the mouse is on it. */
-.service::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -1px;
-  height: 1px;
-  background: linear-gradient(90deg, #f5dcab, #efb9a4, #cfaaea);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.5s ease-out;
-}
-.service h3 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 700; letter-spacing: -0.01em; transition: color 0.25s; }
-.service p { color: var(--muted); }
-.service-ask { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.service { display: block; text-decoration: none; }
 
-.service:hover::before, .service:focus-visible::before { transform: scaleX(1); }
+.service-picture { overflow: hidden; border-radius: 20px; background: #22122d; }
+.service-picture video { display: block; width: 100%; height: auto; aspect-ratio: 800 / 520; object-fit: cover; transition: scale 0.6s ease-out; }
+
+.service h3 { margin-top: 1.25rem; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; transition: color 0.25s; }
+.service p { margin-top: 0.4rem; color: var(--muted); }
+
+/* "Ask for this", with a line that grows under it. */
+.service-ask {
+  display: inline-block;
+  margin-top: 0.7rem;
+  color: var(--accent);
+  font-weight: 600;
+  background: linear-gradient(90deg, #f5dcab, #efb9a4, #cfaaea) left bottom / 0 2px no-repeat;
+  transition: background-size 0.4s ease-out;
+}
+
+.service:hover video, .service:focus-visible video { scale: 1.06; }
 .service:hover h3 { color: var(--accent); }
-@media (hover: hover) and (min-width: 52.01rem) {
-  .service:hover { padding-left: 1.25rem; }
+.service:hover .service-ask, .service:focus-visible .service-ask { background-size: 100% 2px; }
+
+/* The cards of one row come in one after the other. */
+@media (min-width: 60rem) {
+  #service-list li:nth-child(3n + 2) { transition-delay: 0.12s; }
+  #service-list li:nth-child(3n) { transition-delay: 0.24s; }
 }
 
-/* Phones: everything in one column. */
-@media (max-width: 52rem) {
-  .service { grid-template-columns: minmax(0, 1fr); padding: 1.3rem 0; }
-}
+/* Tablets: two cards in a row. Phones: one. */
+@media (max-width: 60rem) { #service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { #service-list { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } }
