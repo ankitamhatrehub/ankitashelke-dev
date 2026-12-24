@@ -13,15 +13,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
-<!-- ?v=2 makes browsers load the new files. After changing css or js, make it v=3 everywhere here. -->
-<link rel="stylesheet" href="css/base.css?v=2">
-<link rel="stylesheet" href="css/hero.css?v=2">
-<link rel="stylesheet" href="css/cursor.css?v=2">
-<link rel="stylesheet" href="css/work.css?v=2">
-<link rel="stylesheet" href="css/experience.css?v=2">
-<link rel="stylesheet" href="css/skills.css?v=2">
-<link rel="stylesheet" href="css/reviews.css?v=2">
-<link rel="stylesheet" href="css/contact.css?v=2">
+<!-- ?v=3 makes browsers load the new files. After changing css or js, make it v=4 everywhere here. -->
+<link rel="stylesheet" href="css/base.css?v=3">
+<link rel="stylesheet" href="css/hero.css?v=3">
+<link rel="stylesheet" href="css/cursor.css?v=3">
+<link rel="stylesheet" href="css/work.css?v=3">
+<link rel="stylesheet" href="css/experience.css?v=3">
+<link rel="stylesheet" href="css/skills.css?v=3">
+<link rel="stylesheet" href="css/reviews.css?v=3">
+<link rel="stylesheet" href="css/services.css?v=3">
+<link rel="stylesheet" href="css/contact.css?v=3">
+<link rel="stylesheet" href="css/form.css?v=3">
 </head>
 <body>
 
@@ -89,6 +91,13 @@
     <div id="skill-groups"></div>
   </section>
 
+  <!-- Services: js/services.js makes one row for each service in data.js -->
+  <section class="wrap" id="services" aria-labelledby="services-h">
+    <h2 id="services-h">Services</h2>
+    <p id="services-note"></p>
+    <ul id="service-list"></ul>
+  </section>
+
   <!-- Client reviews: hidden until data.js has a review. See js/reviews.js -->
   <section class="wrap" id="reviews" aria-labelledby="reviews-h" hidden>
     <h2 id="reviews-h">Client reviews</h2>
@@ -99,24 +108,55 @@
 <!-- Contact: the text comes from data.js -->
 <footer id="contact">
   <div class="wrap">
-    <h2 id="contact-heading"></h2>
-    <a id="contact-email"></a>
-    <div id="contact-links"></div>
+    <div id="contact-card">
+      <div>
+        <h2 id="contact-heading"></h2>
+        <a id="contact-email"></a>
+        <div id="contact-links">
+          <button class="button" id="copy-email" type="button" aria-live="polite">Copy email</button>
+        </div>
+      </div>
+
+      <!-- The form: js/form.js adds the services and sends it -->
+      <form id="contact-form">
+        <label>
+          <span class="form-label">Your name</span>
+          <input class="form-box" name="name" autocomplete="name" maxlength="100" required>
+        </label>
+        <label>
+          <span class="form-label">Your email</span>
+          <input class="form-box" name="email" type="email" autocomplete="email" maxlength="200" required>
+        </label>
+        <fieldset class="wide">
+          <legend class="form-label">What do you need?</legend>
+          <div id="form-services"></div>
+        </fieldset>
+        <label class="wide">
+          <span class="form-label">Tell me about it</span>
+          <textarea class="form-box" name="message" maxlength="1500" required></textarea>
+        </label>
+        <label class="form-trap" aria-hidden="true">Leave this empty <input name="trap" tabindex="-1" autocomplete="off"></label>
+        <button class="button button-main wide" id="form-send" type="submit">Send message</button>
+        <p class="wide" id="form-status" role="status"></p>
+      </form>
+    </div>
   </div>
 </footer>
 
 <script src="data.js"></script>
-<script src="js/motion.js?v=2"></script>
-<script src="js/hero.js?v=2"></script>
-<script src="js/name.js?v=2"></script>
-<script src="js/waves.js?v=2"></script>
-<script src="js/work.js?v=2"></script>
-<script src="js/upcoming.js?v=2"></script>
-<script src="js/experience.js?v=2"></script>
-<script src="js/skills.js?v=2"></script>
-<script src="js/reviews.js?v=2"></script>
-<script src="js/contact.js?v=2"></script>
-<script src="js/fade-in.js?v=2"></script>
-<script src="js/cursor.js?v=2"></script>
+<script src="js/motion.js?v=3"></script>
+<script src="js/hero.js?v=3"></script>
+<script src="js/name.js?v=3"></script>
+<script src="js/waves.js?v=3"></script>
+<script src="js/work.js?v=3"></script>
+<script src="js/upcoming.js?v=3"></script>
+<script src="js/experience.js?v=3"></script>
+<script src="js/skills.js?v=3"></script>
+<script src="js/services.js?v=3"></script>
+<script src="js/reviews.js?v=3"></script>
+<script src="js/contact.js?v=3"></script>
+<script src="js/form.js?v=3"></script>
+<script src="js/fade-in.js?v=3"></script>
+<script src="js/cursor.js?v=3"></script>
 </body>
 </html>

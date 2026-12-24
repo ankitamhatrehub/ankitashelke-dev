@@ -24,10 +24,7 @@ function makeCompanyName(job) {
 // <details> and <summary> give us open/close without any extra code.
 function makeJobDetails(job) {
   const summary = document.createElement("summary");
-  summary.append(
-    makeElement("span", "job-role", job.role),
-    makeElement("span", "job-dates", job.dates)
-  );
+  summary.textContent = job.role;
 
   const points = makeElement("ul", "job-points");
   job.points.forEach((point) => points.append(makeElement("li", "", point)));
@@ -41,8 +38,11 @@ site.jobs.forEach((job, index) => {
   const details = makeJobDetails(job);
   details.open = index === 0; // only the newest job starts open
 
+  const head = makeElement("div", "job-head");
+  head.append(makeCompanyName(job), makeElement("p", "job-dates", job.dates));
+
   const card = makeElement("article", "job-card");
-  card.append(makeCompanyName(job), details);
+  card.append(head, details);
   jobList.append(card);
 });
 

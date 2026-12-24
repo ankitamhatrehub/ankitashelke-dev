@@ -36,8 +36,8 @@
 
 /* Soft light that follows the mouse inside a card. */
 @media (hover: hover) and (pointer: fine) {
-  .app-card, .job-card { position: relative; }
-  .app-card::after, .job-card::after {
+  .app-card, .job-card, .skill-group { position: relative; }
+  .app-card::after, .job-card::after, .skill-group::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -47,5 +47,5 @@
     opacity: 0;
     transition: opacity 0.35s;
   }
-  .app-card:hover::after, .job-card:hover::after { opacity: 1; }
+  .app-card:hover::after, .job-card:hover::after, .skill-group:hover::after { opacity: 1; }
 }

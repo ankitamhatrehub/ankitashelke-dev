@@ -14,6 +14,7 @@ const site = {
     { id: "work", label: "Work" },
     { id: "experience", label: "Experience" },
     { id: "skills", label: "Skills" },
+    { id: "services", label: "Services" },
     { id: "contact", label: "Contact" },
   ],
 
@@ -138,12 +139,23 @@ const site = {
     { degree: "BSc, Information Technology", place: "K.M. Agrawal College, Kalyan, Mumbai University" },
   ],
 
-  // The skill groups.
+  // The skill groups. icon can be: phone, server, spark or rocket.
   skills: [
-    { group: "Mobile", items: ["Flutter", "Dart", "BLoC", "Provider"] },
-    { group: "Backend", items: ["Node.js", "Express", "MongoDB", "PostgreSQL", "Firebase"] },
-    { group: "AI", items: ["OpenAI API", "Gemini API"] },
-    { group: "Release", items: ["Play Console", "App Store Connect", "CI/CD"] },
+    { group: "Mobile", icon: "phone", items: ["Flutter", "Dart", "BLoC", "Provider"] },
+    { group: "Backend", icon: "server", items: ["Node.js", "Express", "MongoDB", "PostgreSQL", "Firebase"] },
+    { group: "AI", icon: "spark", items: ["OpenAI API", "Gemini API"] },
+    { group: "Release", icon: "rocket", items: ["Play Console", "App Store Connect", "CI/CD"] },
+  ],
+
+  // What I offer. Each one is a row in Services, and a choice in the contact form.
+  servicesNote: "Pick what you need and tell me about it in the form.",
+  services: [
+    { name: "Figma to code", line: "Give me your Figma design and I turn it into a working app or website." },
+    { name: "Android app", line: "A complete Android app, from the first screen to Google Play." },
+    { name: "Android and iOS app", line: "One app for both phones, released on Google Play and the App Store." },
+    { name: "Website", line: "A website for you or your business that works well on phones and laptops." },
+    { name: "Store release", line: "Your app is ready but not live? I handle signing, the store listing and the review." },
+    { name: "Fix my app", line: "Crashes, bugs, slow screens or a rejected update in an app you already have." },
   ],
 
   // Client reviews. Add only real reviews, with the client's permission.
@@ -156,6 +168,9 @@ const site = {
   contact: {
     heading: "Have an app to build or ship?",
     email: "ankitashelke.9494@gmail.com",
+    // FormSubmit sends the form messages to the email in this address.
+    // Make it empty, like "", and the form opens the visitor's own email app instead.
+    formUrl: "https://formsubmit.co/ajax/ankitashelke.9494@gmail.com",
     links: [
       { label: "LinkedIn", url: "https://linkedin.com/in/ankita-mhatre-256780203" },
       { label: "GitHub", url: "https://github.com/ankitamhatrehub" },

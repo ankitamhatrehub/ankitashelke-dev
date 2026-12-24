@@ -1,4 +1,4 @@
-// Fades cards, skill groups and reviews in, once, when the user scrolls to it.
+// Fades cards, skill groups, services, reviews and contact in, once, when the user scrolls to it.
 
 if (!wantsLessMotion) {
   const watcher = new IntersectionObserver((entries) => {
@@ -10,7 +10,7 @@ if (!wantsLessMotion) {
     });
   });
 
-  document.querySelectorAll(".app-card, .job-card, .skill-group, .review").forEach((element) => {
+  document.querySelectorAll(".app-card, .job-card, .skill-group, #service-list li, .review, #contact-card").forEach((element) => {
     element.classList.add("waiting");
     watcher.observe(element);
   });

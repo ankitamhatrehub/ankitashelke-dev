@@ -1,15 +1,42 @@
-/* The Skills section: small groups side by side. */
+/* The Skills section: four panels, with an icon and the skills in each. */
 
 #skills { padding-top: 0; scroll-margin-top: 4rem; }
 
-#skill-groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem 2rem; }
+#skill-groups { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.25rem; }
 
-.skill-group { padding-top: 1.1rem; border-top: 1px solid var(--line); }
-.skill-group h3 { color: var(--muted); font-size: 1.25rem; font-weight: 600; }
-.skill-group ul { display: grid; gap: 0.35rem; margin-top: 0.9rem; font-size: 1.4rem; font-weight: 500; line-height: 1.3; }
+.skill-group {
+  grid-column: span 5;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid #3d2a48;
+  border-radius: 20px;
+  background: var(--panel);
+}
+/* Wide and narrow panels take turns: wide, narrow, narrow, wide. */
+.skill-group:nth-child(4n + 1), .skill-group:nth-child(4n) { grid-column: span 7; }
 
-/* Phones: two groups in a row. */
+.skill-title { display: flex; align-items: center; gap: 0.8rem; }
+.skill-title svg { width: 1.9rem; height: 1.9rem; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.skill-title h3 { padding-top: 0.15rem; font-size: 1.5rem; font-weight: 700; }
+
+.skill-group ul { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2.25rem; }
+.skill-group li {
+  padding: 0.55rem 1.1rem 0.45rem;
+  border-radius: 12px;
+  background: #38244499;
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.3;
+  transition: background 0.25s, translate 0.25s;
+}
+/* The first group is the main one, so its skills are bigger. */
+.skill-group:first-child li { padding: 0.8rem 1.4rem 0.65rem; font-size: 1.55rem; font-weight: 600; }
+.skill-group li:hover { background: #523563; translate: 0 -3px; }
+
+/* Phones: one panel in a row. */
 @media (max-width: 52rem) {
-  #skill-groups { grid-template-columns: 1fr 1fr; gap: 2.5rem 1.25rem; }
-  .skill-group ul { font-size: 1.2rem; }
+  #skill-groups { grid-template-columns: minmax(0, 1fr); }
+  .skill-group, .skill-group:nth-child(4n + 1), .skill-group:nth-child(4n) { grid-column: auto; }
+  .skill-group ul { margin-top: 1.4rem; }
+  .skill-group li { font-size: 1.1rem; }
+  .skill-group:first-child li { padding: 0.65rem 1.15rem 0.55rem; font-size: 1.3rem; }
 }

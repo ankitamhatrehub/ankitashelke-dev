@@ -54,13 +54,28 @@ h2 {
   padding: 0.8rem 1.5rem 0.7rem;
   border: 1px solid var(--line);
   border-radius: 12px;
+  background: none;
+  font: inherit;
   font-weight: 600;
+  cursor: pointer;
   text-decoration: none;
-  transition: background 0.25s, border-color 0.25s;
+  transition: background-color 0.25s, border-color 0.25s, box-shadow 0.25s;
 }
-.button:hover { border-color: var(--accent); background: #e2b56a1a; }
-.button-main { border-color: var(--accent); background: var(--accent); color: var(--background); }
-.button-main:hover { background: #eec684; }
+.button:hover { border-color: var(--accent); background-color: #e2b56a1a; }
+
+/* The main button: a light gradient that moves slowly. */
+.button-main {
+  border-color: transparent;
+  background: linear-gradient(100deg, #f5dcab, #efb9a4, #cfaaea, #f5dcab) 0 0 / 300% 100% border-box;
+  color: var(--background);
+  animation: move-gradient 9s linear infinite;
+}
+.button-main:hover {
+  border-color: transparent;
+  background: linear-gradient(100deg, #f5dcab, #efb9a4, #cfaaea, #f5dcab) 0 0 / 300% 100% border-box;
+  box-shadow: 0 6px 28px #d9a3c459;
+}
+@keyframes move-gradient { to { background-position: -300% 0; } }
 
 /* Skip link: shows only when a keyboard user presses Tab. */
 .skip { position: absolute; left: 1rem; top: -5rem; z-index: 2; padding: 0.6rem 1rem; background: var(--accent); color: var(--background); }

@@ -67,7 +67,8 @@
 
 /* Phones */
 @media (max-width: 40rem) {
-  #menu-list { gap: 0 1.1rem; }
+  #menu-list { gap: 0 1rem; font-size: 1rem; }
+  .menu-number { display: none; } /* so all five links fit in one line */
   .name-word { display: block; }
   .name-word + .name-word { margin-left: 0; }
 }

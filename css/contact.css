@@ -1,15 +1,51 @@
 /* The Contact section at the bottom of the page. */
 
-#contact { padding-block: clamp(4rem, 9vw, 7rem); background: var(--panel); }
-#contact h2 { margin-bottom: 1.25rem; }
+#contact { padding-bottom: clamp(1.5rem, 4vw, 3rem); }
+
+#contact-card {
+  position: relative;
+  overflow: hidden;
+  overflow: clip; /* the card never scrolls inside itself */
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 3rem clamp(2rem, 5vw, 4.5rem);
+  padding: clamp(2.25rem, 6vw, 4.5rem) clamp(1.4rem, 5vw, 4rem);
+  border: 1px solid #3d2a48;
+  border-radius: 28px;
+  background: var(--panel);
+}
+
+/* Two soft lights that move slowly behind the text. */
+#contact-card::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(closest-side, #8a55a866, transparent) 15% 20% / 55% 70% no-repeat,
+    radial-gradient(closest-side, #e2a08040, transparent) 85% 85% / 50% 65% no-repeat;
+  animation: float-lights 14s ease-in-out infinite alternate;
+}
+@keyframes float-lights {
+  from { transform: translate(-4%, -5%); }
+  to { transform: translate(7%, 6%); }
+}
+#contact-card > * { position: relative; }
+
+#contact h2 { margin-bottom: 1.5rem; font-size: clamp(2.3rem, 4.6vw, 3.6rem); }
 
 #contact-email {
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 500;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
-  font-size: clamp(1.4rem, 4vw, 2.5rem);
-  font-weight: 600;
   overflow-wrap: anywhere; /* a long email never goes off a small screen */
 }
 #contact-email:hover { color: var(--accent); }
 
-#contact-links { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.5rem; }
+#contact-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+#contact-links .button { padding: 0.6rem 1.1rem 0.5rem; }
+
+/* Phones and small tablets: the form goes below the text. */
+@media (max-width: 60rem) {
+  #contact-card { grid-template-columns: minmax(0, 1fr); }
+}

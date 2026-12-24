@@ -1,0 +1,46 @@
+/* The Services section: one wide row for each service. */
+
+#services { padding-top: 0; scroll-margin-top: 4rem; }
+#services h2 { margin-bottom: 0.75rem; }
+#services-note { max-width: 34em; margin-bottom: clamp(1.75rem, 4vw, 3rem); color: var(--muted); }
+
+.service {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5fr 6fr auto;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  padding: 1.6rem 0 1.5rem;
+  border-top: 1px solid #3d2a48;
+  text-decoration: none;
+  transition: padding 0.35s ease-out;
+}
+#service-list li:last-child .service { border-bottom: 1px solid #3d2a48; }
+
+/* A bright line that runs across the row when the mouse is on it. */
+.service::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, #f5dcab, #efb9a4, #cfaaea);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease-out;
+}
+.service h3 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 700; letter-spacing: -0.01em; transition: color 0.25s; }
+.service p { color: var(--muted); }
+.service-ask { color: var(--accent); font-weight: 600; white-space: nowrap; }
+
+.service:hover::before, .service:focus-visible::before { transform: scaleX(1); }
+.service:hover h3 { color: var(--accent); }
+@media (hover: hover) and (min-width: 52.01rem) {
+  .service:hover { padding-left: 1.25rem; }
+}
+
+/* Phones: everything in one column. */
+@media (max-width: 52rem) {
+  .service { grid-template-columns: minmax(0, 1fr); padding: 1.3rem 0; }
+}

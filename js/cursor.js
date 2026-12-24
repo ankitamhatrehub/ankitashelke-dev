@@ -17,7 +17,7 @@ if (hasMouse) {
 
   // The dot grows on anything you can click.
   document.addEventListener("mouseover", (event) => {
-    const onLink = event.target.closest("a, button, summary") !== null;
+    const onLink = event.target.closest("a, button, summary, .choice") !== null;
     document.body.classList.toggle("cursor-on-link", onLink);
   });
 
@@ -27,7 +27,7 @@ if (hasMouse) {
   });
 
   // A soft light inside the card that the mouse is on.
-  document.querySelectorAll(".app-card, .job-card").forEach((card) => {
+  document.querySelectorAll(".app-card, .job-card, .skill-group").forEach((card) => {
     card.addEventListener("mousemove", (event) => {
       const box = card.getBoundingClientRect();
       card.style.setProperty("--light-x", event.clientX - box.left + "px");
