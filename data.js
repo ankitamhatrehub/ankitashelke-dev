@@ -168,10 +168,9 @@ const site = {
   contact: {
     heading: "Have an app to build or ship?",
     email: "ankitashelke.9494@gmail.com",
-    // While this is empty, the form opens the visitor's own email app.
-    // To get messages straight in my inbox, put the Web3Forms address with my key here:
-    // "https://api.web3forms.com/submit/MY-KEY"
-    formUrl: "",
+    // Web3Forms sends the form messages to my email. This key is public, it is not a password.
+    // Make it empty, like "", and the form opens the visitor's own email app instead.
+    formKey: "63323713-6fbe-451f-ba36-7cf7db60712f",
     links: [
       { label: "LinkedIn", url: "https://linkedin.com/in/ankita-mhatre-256780203" },
       { label: "GitHub", url: "https://github.com/ankitamhatrehub" },

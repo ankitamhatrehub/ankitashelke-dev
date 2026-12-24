@@ -45,11 +45,15 @@ function openEmailApp(answers) {
 }
 
 async function sendToService(answers) {
-  const response = await fetch(site.contact.formUrl, {
+  const response = await fetch("https://api.web3forms.com/submit", {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     // subject is the title of the email that I get.
-    body: JSON.stringify({ ...answers, subject: "Project enquiry from " + answers.name }),
+    body: JSON.stringify({
+      ...answers,
+      access_key: site.contact.formKey,
+      subject: "Project enquiry from " + answers.name,
+    }),
   });
   const result = await response.json();
   if (!response.ok || String(result.success) === "false") throw new Error("The form was not sent");
@@ -61,7 +65,7 @@ form.addEventListener("submit", async (event) => {
 
   const answers = readForm();
 
-  if (!site.contact.formUrl) {
+  if (!site.contact.formKey) {
     openEmailApp(answers);
     formStatus.textContent = "Your email app should open with the message ready. Press send there. If it does not open, write to " + site.contact.email + ".";
     return;
