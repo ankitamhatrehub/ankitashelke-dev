@@ -1,0 +1,64 @@
+/* The Experience section: one open/close card for each job. */
+
+#experience { padding-top: 0; scroll-margin-top: 4rem; }
+#job-cards { display: grid; gap: 1rem; }
+
+.job-card {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: start;
+  border-radius: 20px;
+  background: var(--panel);
+}
+
+.job-company { padding: 1.75rem; font-size: 1.6rem; font-weight: 700; }
+.job-company a { text-decoration-color: var(--accent); }
+.job-company a:hover { color: var(--accent); }
+
+/* The row you click to open or close the card. */
+.job-card summary {
+  position: relative;
+  padding: 1.75rem 4.5rem 1.75rem clamp(1.5rem, 4vw, 3rem);
+  border-radius: 20px;
+  cursor: pointer;
+  list-style: none;
+}
+.job-card summary::-webkit-details-marker { display: none; }
+.job-card summary:hover .job-role { color: var(--accent); }
+.job-role { display: block; font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
+.job-dates { display: block; margin-top: 0.2rem; color: var(--muted); }
+
+/* Plus sign, made from two lines. It becomes a minus when the card is open. */
+.job-card summary::before,
+.job-card summary::after {
+  content: "";
+  position: absolute;
+  right: 1.75rem;
+  top: 2.5rem;
+  width: 1.25rem;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  transition: transform 0.2s;
+}
+.job-card summary::after { transform: rotate(90deg); }
+.job-card details[open] summary::after { transform: rotate(0deg); }
+
+.job-points { display: grid; gap: 0.6rem; padding: 0 1.75rem 2rem clamp(1.5rem, 4vw, 3rem); }
+.job-points li { position: relative; max-width: 36em; padding-left: 1.2rem; }
+.job-points li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 0.45rem; height: 0.45rem; border-radius: 2px; background: var(--accent); }
+
+/* Education */
+#education { margin-top: 3.5rem; }
+#education h3 { font-size: 1.6rem; font-weight: 700; }
+#education-list { display: flex; flex-wrap: wrap; gap: 1rem 3.5rem; margin-top: 1rem; color: var(--muted); }
+#education-list strong { display: block; color: var(--text); font-weight: 600; }
+
+/* Phones: company name on top, job below. */
+@media (max-width: 52rem) {
+  .job-card { grid-template-columns: minmax(0, 1fr); }
+  .job-company { padding: 1.5rem 1.5rem 0; }
+  .job-card summary { padding: 0.75rem 4rem 1.5rem 1.5rem; }
+  .job-card summary::before, .job-card summary::after { top: 1.5rem; right: 1.5rem; }
+  .job-points { padding: 0 1.5rem 1.5rem; }
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ankita Shelke, Senior Flutter Engineer</title>
+<meta name="description" content="Ankita Shelke is a senior Flutter engineer in Mumbai who builds mobile apps and ships them to Google Play and the App Store.">
+<meta property="og:title" content="Ankita Shelke, Senior Flutter Engineer">
+<meta property="og:description" content="Mobile apps in Flutter, from first screen to store release.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#190d20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23190d20'/%3E%3Cpath d='M8 24 16 8l8 16M11.5 18h9' fill='none' stroke='%23ffb81c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/work.css">
+<link rel="stylesheet" href="css/experience.css">
+<link rel="stylesheet" href="css/skills.css">
+<link rel="stylesheet" href="css/reviews.css">
+<link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+
+<noscript>This page needs JavaScript. You can email me at ankitashelke.9494@gmail.com.</noscript>
+
+<a class="skip" href="#work">Skip to projects</a>
+
+<!-- Hero: the text comes from data.js -->
+<header class="hero" id="top">
+  <div id="particles" aria-hidden="true"></div>
+
+  <div aria-hidden="true">
+    <div class="cube cube-big"><span class="front"></span><span class="side"></span><span class="top"></span></div>
+    <div class="cube cube-medium"><span class="front"></span><span class="side"></span><span class="top"></span></div>
+    <div class="cube cube-small"><span class="front"></span><span class="side"></span><span class="top"></span></div>
+  </div>
+
+  <nav class="menu wrap" aria-label="Main">
+    <a class="menu-home" href="#top">Ankita</a>
+    <ul id="menu-list"></ul>
+  </nav>
+
+  <div class="hero-text wrap">
+    <h1 id="hero-name"></h1>
+    <p id="hero-line"></p>
+    <div class="hero-buttons">
+      <a class="button button-main" href="#work">See my work</a>
+      <a class="button" id="resume-button" download hidden>Download resume</a>
+      <a class="button" href="#contact">Contact me</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Work: js/work.js makes one card for each app in data.js -->
+  <section class="wrap" id="work" aria-labelledby="work-h">
+    <h2 id="work-h">Work</h2>
+    <div id="app-cards"></div>
+  </section>
+
+  <!-- Experience: js/experience.js makes one card for each job in data.js -->
+  <section class="wrap" id="experience" aria-labelledby="experience-h">
+    <h2 id="experience-h">Experience</h2>
+    <div id="job-cards"></div>
+
+    <div id="education" hidden>
+      <h3>Education</h3>
+      <ul id="education-list"></ul>
+    </div>
+  </section>
+
+  <!-- Skills: js/skills.js makes one group for each entry in data.js -->
+  <section class="wrap" id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills</h2>
+    <div id="skill-groups"></div>
+  </section>
+
+  <!-- Client reviews: hidden until data.js has a review. See js/reviews.js -->
+  <section class="wrap" id="reviews" aria-labelledby="reviews-h" hidden>
+    <h2 id="reviews-h">Client reviews</h2>
+    <div id="review-list"></div>
+  </section>
+</main>
+
+<!-- Contact: the text comes from data.js -->
+<footer id="contact">
+  <div class="wrap">
+    <h2 id="contact-heading"></h2>
+    <a id="contact-email"></a>
+    <div id="contact-links"></div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/work.js"></script>
+<script src="js/experience.js"></script>
+<script src="js/skills.js"></script>
+<script src="js/reviews.js"></script>
+<script src="js/contact.js"></script>
+<script src="js/fade-in.js"></script>
+</body>
+</html>

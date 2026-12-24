@@ -1,0 +1,21 @@
+/* The Client reviews section. It shows only when data.js has a review. */
+
+#reviews { padding-top: 0; scroll-margin-top: 4rem; }
+
+/* One review fills the row. Two or more sit side by side. */
+#review-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem; }
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 0;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 20px;
+  background: var(--panel);
+}
+.review blockquote { max-width: 32em; margin: 0; font-size: 1.35rem; font-weight: 500; line-height: 1.4; }
+.review blockquote::before { content: "“"; }
+.review blockquote::after { content: "”"; }
+.review-person { margin-top: auto; color: var(--muted); }
+.review-person strong { display: block; color: var(--accent); font-weight: 600; }

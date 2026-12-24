@@ -1,0 +1,78 @@
+/* The first screen: menu, name, buttons, floating dots and cubes. */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  overflow: clip; /* cuts the cubes at the edge, and never lets the hero slide sideways */
+}
+
+/* Menu */
+.menu {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 1.25rem;
+}
+.menu a { display: inline-block; padding-block: 0.5rem; text-decoration: none; }
+.menu a:hover { color: var(--accent); }
+.menu-home { font-weight: 750; }
+#menu-list { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+.menu-number { margin-right: 0.4rem; color: var(--accent); font-weight: 600; }
+
+/* Name, line and buttons */
+.hero-text { position: relative; margin-block: auto; padding-block: 3rem 5rem; }
+#hero-name {
+  font-size: clamp(4rem, 13vw, 10.5rem);
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+}
+#hero-line { max-width: 25em; margin-top: 2rem; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.4; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.25rem; }
+
+/* Floating dots, made by js/particles.js */
+#particles { position: absolute; inset: 0; }
+#particles span { position: absolute; border-radius: 50%; background: var(--accent); animation: drift 20s ease-in-out infinite alternate; }
+@keyframes drift {
+  from { transform: translate(-20px, 40px); }
+  to { transform: translate(30px, -60px); }
+}
+
+/* Cubes. Each one is three flat squares: front, side and top.
+   --size sets how big the cube is. */
+.cube {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  transform-style: preserve-3d;
+  animation: sway 16s ease-in-out infinite alternate;
+}
+.cube span { position: absolute; inset: 0; border-radius: 3%; }
+.cube .front { background: linear-gradient(160deg, #573169, #2e193a); transform: translateZ(calc(var(--size) / 2)); }
+.cube .side { background: linear-gradient(200deg, #3b2148, #1f1128); transform: rotateY(90deg) translateZ(calc(var(--size) / 2)); }
+.cube .top { background: linear-gradient(20deg, #7d4a78, #d08a4a); transform: rotateX(90deg) translateZ(calc(var(--size) / 2)); }
+
+.cube-big { --size: clamp(9rem, 23vw, 19rem); right: 9%; top: 24%; }
+.cube-medium { --size: clamp(4.5rem, 10vw, 8rem); right: 42%; top: 13%; animation-duration: 20s; animation-delay: -8s; }
+.cube-small { --size: clamp(3.5rem, 7vw, 6rem); right: 5%; bottom: 7%; animation-duration: 13s; animation-delay: -4s; }
+
+@keyframes sway {
+  from { transform: translateY(12px) rotateX(-24deg) rotateY(-48deg); }
+  to { transform: translateY(-16px) rotateX(-32deg) rotateY(-28deg); }
+}
+/* Still position when animations are off. */
+.cube { transform: rotateX(-28deg) rotateY(-38deg); }
+
+/* Phones */
+@media (max-width: 40rem) {
+  #menu-list { gap: 0 1.1rem; }
+  .cube-big { right: -8%; top: 20%; }
+  .cube-medium { right: 58%; top: 19%; }
+}

@@ -1,0 +1,143 @@
+// All my text and links live in this file.
+// To change something on the website, edit it here.
+
+const site = {
+  name: "Ankita Shelke",
+  line: "I build complete apps: Android, iOS, backend, admin panel and website.",
+
+  // Put the PDF in this folder and write its file name here, like "resume.pdf".
+  // While this is empty, the "Download resume" button stays hidden.
+  resume: "Ankita-Shelke-Resume.pdf",
+
+  // The menu. "id" must match the id of a section in index.html.
+  menu: [
+    { id: "work", label: "Work" },
+    { id: "experience", label: "Experience" },
+    { id: "skills", label: "Skills" },
+    { id: "contact", label: "Contact" },
+  ],
+
+  // The app cards. To add a new app, copy one { ... } block and change the text.
+  // images: put screenshots in the "images" folder and write their paths here,
+  //         like ["images/qurkle-1.png", "images/qurkle-2.png"].
+  //         While it is empty, the card shows the first letter of the app.
+  // links:  one button for each link. Leave it empty for no buttons.
+  apps: [
+    {
+      name: "Qurkle",
+      line: "AI-powered dating platform",
+      built: "I led the Flutter app: onboarding, matching, chat, events, the Mira AI chatbot and Razorpay subscriptions.",
+      tags: ["Flutter", "Dart", "BLoC", "OpenAI API", "Gemini API", "Firebase", "Razorpay"],
+      images: [],
+      links: [
+        { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.app.qurkle" },
+      ],
+    },
+    {
+      name: "Torkk",
+      line: "Ride-hailing platform",
+      built: "I built both the rider and driver apps: live GPS tracking, a driver wallet with Razorpay, in-app calling and SOS.",
+      tags: ["Flutter", "Dart", "Google Maps", "REST APIs", "Razorpay"],
+      images: [],
+      links: [
+        { label: "Rider app on Google Play", url: "https://play.google.com/store/apps/details?id=com.torkk_cust.app" },
+        { label: "Driver app on Google Play", url: "https://play.google.com/store/apps/details?id=com.blackoriginx.torkkdriver" },
+      ],
+    },
+    {
+      name: "Max",
+      line: "Business suite for Tally users",
+      built: "I built Flutter features and reusable widgets, and supported releases.",
+      tags: ["Flutter", "Dart", "REST APIs"],
+      images: [],
+      links: [
+        { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.apex.apex" },
+        { label: "App Store", url: "https://apps.apple.com/in/app/max-mobile-se-mis-tak/id1584102421" },
+      ],
+    },
+    {
+      name: "DevVault",
+      line: "AI-powered workspace for developers",
+      built: "I built the app and its backend: secure sign-in, and notes, tasks, projects and resumes in one place.",
+      tags: ["Flutter", "Node.js", "MongoDB", "Gemini API"],
+      images: [],
+      links: [],
+    },
+    {
+      name: "Lendora",
+      line: "Loan against securities app",
+      built: "I built secure sign-in, the loan application steps, and the loan and account status screens.",
+      tags: ["Flutter", "BLoC", "OAuth/JWT"],
+      images: [],
+      links: [],
+    },
+  ],
+
+  // The experience cards, newest job first.
+  // website: the company website. While it is empty, the name is plain text.
+  // points:  what shows when the card is open.
+  jobs: [
+    {
+      company: "Qurkle Pvt. Ltd.",
+      website: "",
+      role: "Senior Software Engineer (Flutter)",
+      dates: "Feb 2024 – Oct 2026",
+      points: [
+        "Led Flutter development of the AI-powered dating platform.",
+        "Owned 30+ production releases on Google Play and the App Store.",
+        "Led code reviews, mentoring and architecture decisions.",
+      ],
+    },
+    {
+      company: "Acceron Pvt. Ltd.",
+      website: "",
+      role: "Mobile Application Developer (Flutter)",
+      dates: "Aug 2022 – Jun 2023",
+      points: [
+        "Built cross-platform apps for Android and iOS, with a reusable UI component library.",
+        "Set up CI/CD with Bitrise.",
+        "Fixed stability issues using Crashlytics and profiling.",
+      ],
+    },
+    {
+      company: "Apex Actsoft Pvt. Ltd.",
+      website: "",
+      role: "Software Developer (Flutter)",
+      dates: "Sep 2021 – Jun 2022",
+      points: [
+        "Built features and reusable widgets for the Max business suite.",
+        "Fixed production bugs and supported releases on both stores.",
+      ],
+    },
+  ],
+
+  // Shown under the jobs. Make this list empty, like [], to hide it.
+  education: [
+    { degree: "MSc, Information Technology", place: "Mumbai University" },
+    { degree: "BSc, Information Technology", place: "K.M. Agrawal College, Kalyan, Mumbai University" },
+  ],
+
+  // The skill groups.
+  skills: [
+    { group: "Mobile", items: ["Flutter", "Dart", "BLoC", "Provider"] },
+    { group: "Backend", items: ["Node.js", "Express", "MongoDB", "PostgreSQL", "Firebase"] },
+    { group: "AI", items: ["OpenAI API", "Gemini API"] },
+    { group: "Release", items: ["Play Console", "App Store Connect", "CI/CD"] },
+  ],
+
+  // Client reviews. Add only real reviews, with the client's permission.
+  // While this list is empty, the whole section stays hidden.
+  // Write each review like this:
+  //   { text: "What the client said", name: "Client name", role: "Job title, Company" },
+  reviews: [],
+
+  // The contact section at the bottom.
+  contact: {
+    heading: "Have an app to build or ship?",
+    email: "ankitashelke.9494@gmail.com",
+    links: [
+      { label: "LinkedIn", url: "https://linkedin.com/in/ankita-mhatre-256780203" },
+      { label: "GitHub", url: "https://github.com/ankitamhatrehub" },
+    ],
+  },
+};

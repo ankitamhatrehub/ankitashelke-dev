@@ -1,0 +1,14 @@
+/* The Contact section at the bottom of the page. */
+
+#contact { padding-block: clamp(4rem, 9vw, 7rem); background: var(--panel); }
+#contact h2 { margin-bottom: 1.25rem; }
+
+#contact-email {
+  color: var(--accent);
+  font-size: clamp(1.4rem, 4vw, 2.5rem);
+  font-weight: 600;
+  overflow-wrap: anywhere; /* a long email never goes off a small screen */
+}
+#contact-email:hover { color: var(--text); }
+
+#contact-links { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.5rem; }

@@ -1,0 +1,44 @@
+/* The Work section: one card for each app. */
+
+#app-cards { display: grid; gap: 1.5rem; }
+
+.app-card {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--panel);
+}
+
+/* Left side: screenshots, or a cube with the first letter of the app. */
+.app-picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 21rem;
+  padding: 1.75rem;
+  background: #33203f;
+}
+.app-picture img { min-width: 0; max-width: 100%; max-height: 26rem; border-radius: 14px; }
+
+.app-picture .cube { --size: 7.5rem; position: relative; animation: none; }
+.app-picture .front { display: grid; place-items: center; color: var(--accent); font-size: 4.5rem; font-weight: 800; line-height: 1; padding-top: 0.6rem; }
+
+/* Right side: text, tags and buttons. */
+.app-text { align-self: center; padding: clamp(1.5rem, 4vw, 3rem); }
+.app-text h3 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); font-weight: 750; font-stretch: 112%; letter-spacing: -0.02em; }
+.app-line { margin-top: 0.4rem; color: var(--accent); font-size: 1.25rem; line-height: 1.35; }
+.app-built { max-width: 34em; margin-top: 1rem; }
+.app-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+.app-tags li { padding: 0.25rem 0.7rem 0.15rem; border: 1px solid #6a5075; border-radius: 8px; color: var(--muted); font-size: 1rem; line-height: 1.4; }
+.app-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
+.app-links .button { padding: 0.6rem 1.1rem 0.5rem; }
+
+/* Phones: picture on top, text below. */
+@media (max-width: 52rem) {
+  .app-card { grid-template-columns: minmax(0, 1fr); }
+  .app-picture { min-height: 15rem; }
+  .app-picture .cube { --size: 6rem; }
+  .app-picture .front { font-size: 3.6rem; }
+}
