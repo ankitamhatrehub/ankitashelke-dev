@@ -1,5 +1,5 @@
 // The contact form.
-// With a formUrl in data.js, the message is sent to my email by a form service.
+// With a formKey in data.js, the message is sent to my email by a form service.
 // Without it, the visitor's own email app opens with the message ready.
 // makeElement() comes from js/work.js.
 
